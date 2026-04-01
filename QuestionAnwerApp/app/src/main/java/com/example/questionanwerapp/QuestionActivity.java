@@ -15,6 +15,7 @@ import android.widget.Button;
 import android.widget.TextView;
 
 import com.scwang.wave.MultiWaveHeader;
+import android.view.animation.AccelerateDecelerateInterpolator;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -323,7 +324,7 @@ public class QuestionActivity extends AppCompatActivity {
     private void goToNextQuestion() {
         if (currentPosition < questions.size() - 1) {
             currentPosition++;
-            showQuestion(currentPosition);
+            animateQuestionChange(() -> showQuestion(currentPosition));
         } else {
             openResultsScreen();
         }
@@ -332,7 +333,7 @@ public class QuestionActivity extends AppCompatActivity {
     private void goToPreviousQuestion() {
         if (currentPosition > 0) {
             currentPosition--;
-            showQuestion(currentPosition);
+            animateQuestionChange(() -> showQuestion(currentPosition));
         }
     }
 
@@ -426,4 +427,79 @@ public class QuestionActivity extends AppCompatActivity {
         window.setStatusBarColor(color);
     }
 
+    private void animateQuestionChange(Runnable updateContent) {
+        int fadeOutDuration = 140;
+        int fadeInDuration = 240;
+        float moveDistance = 18f;
+
+        questionView.animate()
+                .alpha(0f)
+                .translationY(-moveDistance)
+                .setDuration(fadeOutDuration)
+                .setInterpolator(new AccelerateDecelerateInterpolator())
+                .start();
+
+        counterView.animate()
+                .alpha(0f)
+                .translationY(-moveDistance)
+                .setDuration(fadeOutDuration)
+                .setInterpolator(new AccelerateDecelerateInterpolator())
+                .start();
+
+        answer1.animate().alpha(0f).translationY(12f).setDuration(fadeOutDuration).start();
+        answer2.animate().alpha(0f).translationY(12f).setDuration(fadeOutDuration).start();
+        answer3.animate().alpha(0f).translationY(12f).setDuration(fadeOutDuration).start();
+        answer4.animate().alpha(0f).translationY(12f).setDuration(fadeOutDuration).start();
+        answer5.animate().alpha(0f).translationY(12f).setDuration(fadeOutDuration).withEndAction(() -> {
+
+            updateContent.run();
+
+            // Reset start state before fade-in
+            questionView.setAlpha(0f);
+            questionView.setTranslationY(20f);
+
+            counterView.setAlpha(0f);
+            counterView.setTranslationY(20f);
+
+            Button[] buttons = {answer1, answer2, answer3, answer4, answer5};
+            for (Button button : buttons) {
+                button.setAlpha(0f);
+                button.setTranslationY(24f);
+            }
+
+            questionView.animate()
+                    .alpha(1f)
+                    .translationY(0f)
+                    .setDuration(fadeInDuration)
+                    .setInterpolator(new AccelerateDecelerateInterpolator())
+                    .start();
+
+            counterView.animate()
+                    .alpha(1f)
+                    .translationY(0f)
+                    .setDuration(fadeInDuration)
+                    .setInterpolator(new AccelerateDecelerateInterpolator())
+                    .start();
+
+            // Staggered option animation
+            animateOption(answer1, 0, fadeInDuration);
+            animateOption(answer2, 40, fadeInDuration);
+            animateOption(answer3, 80, fadeInDuration);
+            animateOption(answer4, 120, fadeInDuration);
+            animateOption(answer5, 160, fadeInDuration);
+
+        }).start();
+    }
+
+    private void animateOption(Button button, long delay, int duration) {
+        if (button == null) return;
+
+        button.animate()
+                .alpha(1f)
+                .translationY(0f)
+                .setStartDelay(delay)
+                .setDuration(duration)
+                .setInterpolator(new AccelerateDecelerateInterpolator())
+                .start();
+    }
 }
