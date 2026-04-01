@@ -19,10 +19,14 @@ public class StatsActivity extends AppCompatActivity {
     private TextView totalSubmissionsView;
     private Button homeButton;
 
+    private SurveyDbHelper dbHelper;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_stats);
+
+        dbHelper = new SurveyDbHelper(this);
 
         initViews();
         setupHeader();
@@ -53,15 +57,12 @@ public class StatsActivity extends AppCompatActivity {
     }
 
     private void loadStats() {
-        // Temporary placeholder values.
-        // Later these values should come from SQLite.
-
-        int totalSubmissions = 0;
-        double averageTotal = 0.0;
-        double averageDesign = 0.0;
-        double averageImplementation = 0.0;
-        double averageTesting = 0.0;
-        double averageApi = 0.0;
+        int totalSubmissions = dbHelper.getTotalSubmissionCount();
+        double averageTotal = dbHelper.getAverageScore(SurveyDbHelper.COLUMN_TOTAL_SCORE);
+        double averageDesign = dbHelper.getAverageScore(SurveyDbHelper.COLUMN_DESIGN_SCORE);
+        double averageImplementation = dbHelper.getAverageScore(SurveyDbHelper.COLUMN_IMPLEMENTATION_SCORE);
+        double averageTesting = dbHelper.getAverageScore(SurveyDbHelper.COLUMN_TESTING_SCORE);
+        double averageApi = dbHelper.getAverageScore(SurveyDbHelper.COLUMN_API_SCORE);
 
         totalSubmissionsView.setText("Total submissions: " + totalSubmissions);
 

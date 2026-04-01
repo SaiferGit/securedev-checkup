@@ -6,6 +6,7 @@ import android.view.View;
 import android.view.animation.AccelerateDecelerateInterpolator;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -34,14 +35,20 @@ public class ResultActivity extends AppCompatActivity {
     private int apiScore;
     private int totalScore;
 
+    private SurveyDbHelper dbHelper;
+    private boolean resultSaved = false;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_result);
 
+        dbHelper = new SurveyDbHelper(this);
+
         initViews();
         setupHeader();
         readIntentData();
+        saveResultIfNeeded();
         populateSummary();
         populateSectionCards();
         setupClickListeners();
@@ -85,6 +92,20 @@ public class ResultActivity extends AppCompatActivity {
         testingScore = intent.getIntExtra("testingScore", 0);
         apiScore = intent.getIntExtra("apiScore", 0);
         totalScore = intent.getIntExtra("totalScore", 0);
+    }
+
+    private void saveResultIfNeeded() {
+        if (!resultSaved) {
+            long insertedId = dbHelper.insertSurveyResult(
+                    designScore,
+                    implementationScore,
+                    testingScore,
+                    apiScore,
+                    totalScore
+            );
+
+            resultSaved = insertedId != -1;
+        }
     }
 
     private void populateSummary() {
@@ -153,7 +174,6 @@ public class ResultActivity extends AppCompatActivity {
         backSide.setVisibility(View.GONE);
         cardRoot.setTag(Boolean.FALSE);
 
-        // Improves 3D flip feel
         float scale = getResources().getDisplayMetrics().density;
         cardRoot.setCameraDistance(8000 * scale);
 
