@@ -19,7 +19,7 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/comfortaa"
             android:gravity="center"
-            android:text="Security Checkup"
+            android:text="@string/security_checkup"
             android:textColor="#FFFFFF"
             android:textSize="20sp"
             android:textStyle="bold" />
@@ -69,7 +69,7 @@
                 android:background="@drawable/bg_section_tab_active"
                 android:fontFamily="@font/comfortaa"
                 android:gravity="center"
-                android:text="Design"
+                android:text="@string/design"
                 android:textColor="#FFFFFF"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -84,7 +84,7 @@
                 android:background="@drawable/bg_section_tab_inactive"
                 android:fontFamily="@font/comfortaa"
                 android:gravity="center"
-                android:text="Code"
+                android:text="@string/code"
                 android:textColor="#D9E4FF"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -99,7 +99,7 @@
                 android:background="@drawable/bg_section_tab_inactive"
                 android:fontFamily="@font/comfortaa"
                 android:gravity="center"
-                android:text="Review"
+                android:text="@string/review"
                 android:textColor="#D9E4FF"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -113,7 +113,7 @@
                 android:background="@drawable/bg_section_tab_inactive"
                 android:fontFamily="@font/comfortaa"
                 android:gravity="center"
-                android:text="API"
+                android:text="@string/api"
                 android:textColor="#D9E4FF"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -129,7 +129,7 @@
             android:lineSpacingExtra="3dp"
             android:minHeight="90dp"
             android:padding="18dp"
-            android:text="Question goes here"
+            android:text="@string/question_goes_here"
             android:textColor="#111111"
             android:textSize="16sp"
             android:textStyle="bold" />
@@ -141,7 +141,7 @@
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="10dp"
             android:fontFamily="@font/comfortaa"
-            android:text="1 / 16"
+            android:text="@string/_1_16"
             android:textColor="#FFFFFF"
             android:textSize="17sp"
             android:textStyle="bold" />

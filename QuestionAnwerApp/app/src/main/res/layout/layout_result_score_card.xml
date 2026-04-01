@@ -14,7 +14,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:fontFamily="@font/comfortaa"
-        android:text="Section Title"
+        android:text="@string/section_title"
         android:textColor="#111111"
         android:textSize="16sp"
         android:textStyle="bold" />
@@ -25,7 +25,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
         android:fontFamily="@font/comfortaa"
-        android:text="14 / 20"
+        android:text="@string/_14_20"
         android:textColor="@color/darkBlue"
         android:textSize="15sp"
         android:textStyle="bold" />
@@ -36,7 +36,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:fontFamily="@font/comfortaa"
-        android:text="Medium"
+        android:text="@string/medium"
         android:textColor="#444444"
         android:textSize="14sp" />
 

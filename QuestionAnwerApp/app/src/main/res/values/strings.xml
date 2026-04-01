@@ -5,4 +5,27 @@
     <string name="answer_a_short_questionnaire_to_evaluate_your_secure_development_practices">Answer a short questionnaire to evaluate your secure development practices.</string>
     <string name="security_nutrition_checkup">Security Nutrition Checkup</string>
     <string name="splash_tagline">Evaluate your secure development practices</string>
+    <string name="home">Home</string>
+    <string name="survey_statistics">Survey Statistics</string>
+    <string name="survey_overview">Survey Overview</string>
+    <string name="total_submissions_0">Total submissions: 0</string>
+    <string name="security_checkup">Security Checkup</string>
+    <string name="design">Design</string>
+    <string name="code">Code</string>
+    <string name="review">Review</string>
+    <string name="api">API</string>
+    <string name="question_goes_here">Question goes here</string>
+    <string name="_1_16">1 / 16</string>
+    <string name="previous">Previous</string>
+    <string name="next">Next</string>
+    <string name="often">Often</string>
+    <string name="always">Always</string>
+    <string name="sometimes">Sometimes</string>
+    <string name="rarely">Rarely</string>
+    <string name="never">Never</string>
+    <string name="section_title">Section Title</string>
+    <string name="_14_20">14 / 20</string>
+    <string name="medium">Medium</string>
+    <string name="title">Title</string>
+    <string name="_0_0">0.0</string>
 </resources>
