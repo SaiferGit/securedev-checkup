@@ -1,99 +1,183 @@
 package com.example.questionanwerapp;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
 public class QuestionModel {
-    private String question, answerA, answerB, answerC, answerD, answerText, genText, holiText, strText;
 
-    public QuestionModel(){}
-
-    public QuestionModel(String question, String answerA, String answerB, String answerC, String answerD) {
-        this.question = question;
-        this.answerA = answerA;
-        this.answerB = answerB;
-        this.answerC = answerC;
-        this.answerD = answerD;
+    public enum QuestionType {
+        LIKERT,
+        MULTIPLE_CHOICE,
+        WRITTEN,
+        GROUPED_WRITTEN
     }
 
-    public QuestionModel(String question, String answerText) {
-        this.question = question;
-        this.answerText = answerText;
+    public enum SectionType {
+        DESIGN,
+        IMPLEMENTATION,
+        TESTING_REVIEW,
+        API_USAGE
     }
 
-    public QuestionModel(String question, String genText, String holiText, String strText) {
-        this.question = question;
-        this.genText = genText;
-        this.holiText = holiText;
-        this.strText = strText;
+    private String questionText;
+    private SectionType sectionType;
+    private QuestionType questionType;
+
+    // Used for Likert / MCQ questions
+    private List<String> options;
+
+    // Stores selected option position, e.g. 0..4 for Likert
+    private int selectedOptionIndex = -1;
+
+    // Used if a question is reverse scored
+    private boolean reverseScored;
+
+    // Future support for written questions
+    private String writtenAnswer;
+
+    // Future support for grouped written questions
+    private String groupedAnswerOne;
+    private String groupedAnswerTwo;
+    private String groupedAnswerThree;
+
+    public QuestionModel() {
+        options = new ArrayList<>();
     }
 
-    public String getGenText() {
-        return genText;
+    public QuestionModel(String questionText,
+                         SectionType sectionType,
+                         QuestionType questionType,
+                         List<String> options,
+                         boolean reverseScored) {
+        this.questionText = questionText;
+        this.sectionType = sectionType;
+        this.questionType = questionType;
+        this.options = options != null ? options : new ArrayList<>();
+        this.reverseScored = reverseScored;
     }
 
-    public void setGenText(String genText) {
-        this.genText = genText;
+    public QuestionModel(String questionText,
+                         SectionType sectionType,
+                         boolean reverseScored,
+                         String... options) {
+        this.questionText = questionText;
+        this.sectionType = sectionType;
+        this.questionType = QuestionType.LIKERT;
+        this.options = options != null ? Arrays.asList(options) : new ArrayList<>();
+        this.reverseScored = reverseScored;
     }
 
-    public String getHoliText() {
-        return holiText;
+    public String getQuestionText() {
+        return questionText;
     }
 
-    public void setHoliText(String holiText) {
-        this.holiText = holiText;
+    public void setQuestionText(String questionText) {
+        this.questionText = questionText;
     }
 
-    public String getStrText() {
-        return strText;
+    public SectionType getSectionType() {
+        return sectionType;
     }
 
-    public void setStrText(String strText) {
-        this.strText = strText;
+    public void setSectionType(SectionType sectionType) {
+        this.sectionType = sectionType;
     }
 
-    public String getQuestion() {
-        return question;
+    public QuestionType getQuestionType() {
+        return questionType;
     }
 
-    public void setQuestion(String question) {
-        this.question = question;
+    public void setQuestionType(QuestionType questionType) {
+        this.questionType = questionType;
     }
 
-    public String getAnswerA() {
-        return answerA;
+    public List<String> getOptions() {
+        return options;
     }
 
-    public void setAnswerA(String answerA) {
-        this.answerA = answerA;
+    public void setOptions(List<String> options) {
+        this.options = options != null ? options : new ArrayList<>();
     }
 
-    public String getAnswerB() {
-        return answerB;
+    public int getSelectedOptionIndex() {
+        return selectedOptionIndex;
     }
 
-    public void setAnswerB(String answerB) {
-        this.answerB = answerB;
+    public void setSelectedOptionIndex(int selectedOptionIndex) {
+        this.selectedOptionIndex = selectedOptionIndex;
     }
 
-    public String getAnswerC() {
-        return answerC;
+    public boolean isReverseScored() {
+        return reverseScored;
     }
 
-    public void setAnswerC(String answerC) {
-        this.answerC = answerC;
+    public void setReverseScored(boolean reverseScored) {
+        this.reverseScored = reverseScored;
     }
 
-    public String getAnswerD() {
-        return answerD;
+    public String getWrittenAnswer() {
+        return writtenAnswer;
     }
 
-    public void setAnswerD(String answerD) {
-        this.answerD = answerD;
+    public void setWrittenAnswer(String writtenAnswer) {
+        this.writtenAnswer = writtenAnswer;
     }
 
-    public String getAnswerText() {
-        return answerText;
+    public String getGroupedAnswerOne() {
+        return groupedAnswerOne;
     }
 
-    public void setAnswerText(String answerText) {
-        this.answerText = answerText;
+    public void setGroupedAnswerOne(String groupedAnswerOne) {
+        this.groupedAnswerOne = groupedAnswerOne;
+    }
+
+    public String getGroupedAnswerTwo() {
+        return groupedAnswerTwo;
+    }
+
+    public void setGroupedAnswerTwo(String groupedAnswerTwo) {
+        this.groupedAnswerTwo = groupedAnswerTwo;
+    }
+
+    public String getGroupedAnswerThree() {
+        return groupedAnswerThree;
+    }
+
+    public void setGroupedAnswerThree(String groupedAnswerThree) {
+        this.groupedAnswerThree = groupedAnswerThree;
+    }
+
+    public boolean hasSelection() {
+        return selectedOptionIndex >= 0;
+    }
+
+    public String getSelectedOptionText() {
+        if (options == null || selectedOptionIndex < 0 || selectedOptionIndex >= options.size()) {
+            return null;
+        }
+        return options.get(selectedOptionIndex);
+    }
+
+    /**
+     * Returns the score for a 5-point Likert question.
+     * For normal scoring:
+     * Never=1, Rarely=2, Sometimes=3, Often=4, Always=5
+     *
+     * For reverse scoring:
+     * Never=5, Rarely=4, Sometimes=3, Often=2, Always=1
+     */
+    public int getLikertScore() {
+        if (selectedOptionIndex < 0) {
+            return 0;
+        }
+
+        int rawScore = selectedOptionIndex + 1;
+
+        if (reverseScored) {
+            return 6 - rawScore;
+        }
+
+        return rawScore;
     }
 }
