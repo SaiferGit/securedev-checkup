@@ -1,7 +1,8 @@
 <resources>
-    <string name="app_name">Welcome to QA</string>
+    <string name="app_name">Security Nutrition Checkup</string>
     <string name="stats">Stats</string>
     <string name="start">Start</string>
     <string name="answer_a_short_questionnaire_to_evaluate_your_secure_development_practices">Answer a short questionnaire to evaluate your secure development practices.</string>
     <string name="security_nutrition_checkup">Security Nutrition Checkup</string>
+    <string name="splash_tagline">Evaluate your secure development practices</string>
 </resources>

@@ -5,9 +5,12 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.core.content.ContextCompat;
 
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.Window;
+import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.TextView;
 
@@ -109,6 +112,13 @@ public class QuestionActivity extends AppCompatActivity {
             if (toolbar != null) {
                 toolbar.setBackgroundColor(parsedColor);
             }
+
+            applyStatusBarColor(parsedColor);
+
+            if (nextButton != null) {
+                nextButton.setBackgroundTintList(ColorStateList.valueOf(parsedColor));
+            }
+
         } catch (Exception e) {
             Log.d("QuestionActivity", "Color parse failed", e);
         }
@@ -408,4 +418,12 @@ public class QuestionActivity extends AppCompatActivity {
 
         return score;
     }
+
+    private void applyStatusBarColor(int color) {
+        Window window = getWindow();
+        window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
+        window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+        window.setStatusBarColor(color);
+    }
+
 }

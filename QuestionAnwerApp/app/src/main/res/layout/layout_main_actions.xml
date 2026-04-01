@@ -16,12 +16,15 @@
         android:id="@+id/tv_main_instruction"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="20dp"
+        android:layout_marginTop="28dp"
+        android:layout_marginBottom="24dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
         android:gravity="center"
-        android:lineSpacingExtra="2dp"
+        android:lineSpacingExtra="3dp"
         android:text="@string/answer_a_short_questionnaire_to_evaluate_your_secure_development_practices"
         android:textColor="#333333"
-        android:textSize="20sp" />
+        android:textSize="20sp"/>
 
     <!-- Blob action buttons -->
     <LinearLayout
