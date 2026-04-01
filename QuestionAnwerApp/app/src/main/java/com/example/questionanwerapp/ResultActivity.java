@@ -1,12 +1,12 @@
 package com.example.questionanwerapp;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.view.animation.AccelerateDecelerateInterpolator;
 import android.widget.Button;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -110,7 +110,20 @@ public class ResultActivity extends AppCompatActivity {
 
     private void populateSummary() {
         totalScoreView.setText(totalScore + " / 80");
-        overallLevelView.setText(getOverallLevel(totalScore));
+
+        String overallLevel = getOverallLevel(totalScore);
+        overallLevelView.setText(overallLevel);
+
+        int overallAccentColor = getAccentColorForOverallScore(totalScore);
+        int overallSoftColor = getSoftColorForOverallScore(totalScore);
+
+        totalScoreView.setTextColor(Color.WHITE);
+        overallLevelView.setTextColor(overallAccentColor);
+
+        View summaryCard = findViewById(R.id.tv_result_title);
+        if (summaryCard != null && summaryCard.getBackground() != null) {
+            summaryCard.getBackground().mutate().setTint(overallSoftColor);
+        }
     }
 
     private void populateSectionCards() {
@@ -171,6 +184,21 @@ public class ResultActivity extends AppCompatActivity {
         backTitle.setText(title);
         backRecommendation.setText(recommendation);
 
+        int accentColor = getAccentColorForSectionScore(score);
+        int softColor = getSoftColorForSectionScore(score);
+
+        frontScore.setTextColor(accentColor);
+        frontLevel.setTextColor(accentColor);
+        backTitle.setTextColor(accentColor);
+
+        if (frontSide != null && frontSide.getBackground() != null) {
+            frontSide.getBackground().mutate().setTint(softColor);
+        }
+
+        if (backSide != null && backSide.getBackground() != null) {
+            backSide.getBackground().mutate().setTint(softColor);
+        }
+
         backSide.setVisibility(View.GONE);
         cardRoot.setTag(Boolean.FALSE);
 
@@ -178,6 +206,46 @@ public class ResultActivity extends AppCompatActivity {
         cardRoot.setCameraDistance(8000 * scale);
 
         cardRoot.setOnClickListener(v -> flipCard(cardRoot, frontSide, backSide));
+    }
+
+    private int getAccentColorForSectionScore(int score) {
+        if (score <= 8) {
+            return Color.parseColor("#C94A4A"); // low
+        } else if (score <= 14) {
+            return Color.parseColor("#D98C1F"); // medium
+        } else {
+            return Color.parseColor("#2E9E5B"); // high
+        }
+    }
+
+    private int getSoftColorForSectionScore(int score) {
+        if (score <= 8) {
+            return Color.parseColor("#FCE8E8"); // soft red
+        } else if (score <= 14) {
+            return Color.parseColor("#FFF4E3"); // soft orange
+        } else {
+            return Color.parseColor("#E7F6EC"); // soft green
+        }
+    }
+
+    private int getAccentColorForOverallScore(int score) {
+        if (score <= 32) {
+            return Color.parseColor("#C94A4A");
+        } else if (score <= 56) {
+            return Color.parseColor("#D98C1F");
+        } else {
+            return Color.parseColor("#2E9E5B");
+        }
+    }
+
+    private int getSoftColorForOverallScore(int score) {
+        if (score <= 32) {
+            return Color.parseColor("#FCE8E8");
+        } else if (score <= 56) {
+            return Color.parseColor("#FFF4E3");
+        } else {
+            return Color.parseColor("#E7F6EC");
+        }
     }
 
     private void flipCard(View root, View front, View back) {

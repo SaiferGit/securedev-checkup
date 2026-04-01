@@ -1,6 +1,7 @@
 package com.example.questionanwerapp;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -10,6 +11,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
 import com.scwang.wave.MultiWaveHeader;
+
+import java.util.Locale;
 
 public class StatsActivity extends AppCompatActivity {
 
@@ -66,26 +69,166 @@ public class StatsActivity extends AppCompatActivity {
 
         totalSubmissionsView.setText("Total submissions: " + totalSubmissions);
 
-        bindStatsCard(R.id.card_avg_total, "Average Overall Score", formatAverage(averageTotal) + " / 80");
-        bindStatsCard(R.id.card_avg_design, "Average Design Score", formatAverage(averageDesign) + " / 20");
-        bindStatsCard(R.id.card_avg_implementation, "Average Implementation Score", formatAverage(averageImplementation) + " / 20");
-        bindStatsCard(R.id.card_avg_testing, "Average Testing Score", formatAverage(averageTesting) + " / 20");
-        bindStatsCard(R.id.card_avg_api, "Average API Score", formatAverage(averageApi) + " / 20");
+        applySummaryStyling(totalSubmissions);
+
+        bindStatsCard(
+                R.id.card_avg_total,
+                "Average Overall Score",
+                formatAverage(averageTotal) + " / 80",
+                getOverallLevelFromAverage(averageTotal),
+                getAccentColorForOverallAverage(averageTotal),
+                getSoftColorForOverallAverage(averageTotal)
+        );
+
+        bindStatsCard(
+                R.id.card_avg_design,
+                "Average Design Score",
+                formatAverage(averageDesign) + " / 20",
+                getSectionLevelFromAverage(averageDesign),
+                getAccentColorForSectionAverage(averageDesign),
+                getSoftColorForSectionAverage(averageDesign)
+        );
+
+        bindStatsCard(
+                R.id.card_avg_implementation,
+                "Average Implementation Score",
+                formatAverage(averageImplementation) + " / 20",
+                getSectionLevelFromAverage(averageImplementation),
+                getAccentColorForSectionAverage(averageImplementation),
+                getSoftColorForSectionAverage(averageImplementation)
+        );
+
+        bindStatsCard(
+                R.id.card_avg_testing,
+                "Average Testing Score",
+                formatAverage(averageTesting) + " / 20",
+                getSectionLevelFromAverage(averageTesting),
+                getAccentColorForSectionAverage(averageTesting),
+                getSoftColorForSectionAverage(averageTesting)
+        );
+
+        bindStatsCard(
+                R.id.card_avg_api,
+                "Average API Score",
+                formatAverage(averageApi) + " / 20",
+                getSectionLevelFromAverage(averageApi),
+                getAccentColorForSectionAverage(averageApi),
+                getSoftColorForSectionAverage(averageApi)
+        );
     }
 
-    private void bindStatsCard(int cardId, String title, String value) {
+    private void applySummaryStyling(int totalSubmissions) {
+        View summaryCard = findViewById(R.id.tv_stats_heading);
+
+        int accentColor;
+        int softColor;
+
+        if (totalSubmissions == 0) {
+            accentColor = Color.parseColor("#666666");
+            softColor = Color.parseColor("#F1F1F1");
+        } else if (totalSubmissions < 3) {
+            accentColor = Color.parseColor("#D98C1F");
+            softColor = Color.parseColor("#FFF4E3");
+        } else {
+            accentColor = Color.parseColor("#2E9E5B");
+            softColor = Color.parseColor("#E7F6EC");
+        }
+
+        totalSubmissionsView.setTextColor(Color.WHITE);
+
+        if (summaryCard != null && summaryCard.getBackground() != null) {
+            summaryCard.getBackground().mutate().setTint(softColor);
+        }
+    }
+
+    private void bindStatsCard(int cardId,
+                               String title,
+                               String value,
+                               String level,
+                               int accentColor,
+                               int softColor) {
+
         View card = findViewById(cardId);
         if (card == null) return;
 
         TextView titleView = card.findViewById(R.id.tv_stats_card_title);
         TextView valueView = card.findViewById(R.id.tv_stats_card_value);
+        TextView levelView = card.findViewById(R.id.tv_stats_card_level);
 
         titleView.setText(title);
         valueView.setText(value);
+        levelView.setText(level);
+
+        valueView.setTextColor(accentColor);
+        levelView.setTextColor(accentColor);
+
+        if (card.getBackground() != null) {
+            card.getBackground().mutate().setTint(softColor);
+        }
     }
 
     private String formatAverage(double value) {
-        return String.format("%.1f", value);
+        return String.format(Locale.US, "%.1f", value);
+    }
+
+    private String getSectionLevelFromAverage(double average) {
+        if (average <= 8.0) {
+            return "Low";
+        } else if (average <= 14.0) {
+            return "Medium";
+        } else {
+            return "High";
+        }
+    }
+
+    private String getOverallLevelFromAverage(double average) {
+        if (average <= 32.0) {
+            return "Low";
+        } else if (average <= 56.0) {
+            return "Medium";
+        } else {
+            return "High";
+        }
+    }
+
+    private int getAccentColorForSectionAverage(double average) {
+        if (average <= 8.0) {
+            return Color.parseColor("#C94A4A");
+        } else if (average <= 14.0) {
+            return Color.parseColor("#D98C1F");
+        } else {
+            return Color.parseColor("#2E9E5B");
+        }
+    }
+
+    private int getSoftColorForSectionAverage(double average) {
+        if (average <= 8.0) {
+            return Color.parseColor("#FCE8E8");
+        } else if (average <= 14.0) {
+            return Color.parseColor("#FFF4E3");
+        } else {
+            return Color.parseColor("#E7F6EC");
+        }
+    }
+
+    private int getAccentColorForOverallAverage(double average) {
+        if (average <= 32.0) {
+            return Color.parseColor("#C94A4A");
+        } else if (average <= 56.0) {
+            return Color.parseColor("#D98C1F");
+        } else {
+            return Color.parseColor("#2E9E5B");
+        }
+    }
+
+    private int getSoftColorForOverallAverage(double average) {
+        if (average <= 32.0) {
+            return Color.parseColor("#FCE8E8");
+        } else if (average <= 56.0) {
+            return Color.parseColor("#FFF4E3");
+        } else {
+            return Color.parseColor("#E7F6EC");
+        }
     }
 
     private void setupClickListeners() {

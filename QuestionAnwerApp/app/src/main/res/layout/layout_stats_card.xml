@@ -9,25 +9,37 @@
     android:orientation="vertical"
     android:padding="16dp">
 
+    <!-- Title -->
     <TextView
         android:id="@+id/tv_stats_card_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:fontFamily="@font/comfortaa"
-        android:text="@string/title"
+        android:text="Title"
         android:textColor="#111111"
         android:textSize="16sp"
         android:textStyle="bold" />
 
+    <!-- Value -->
     <TextView
         android:id="@+id/tv_stats_card_value"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:fontFamily="@font/comfortaa"
-        android:text="@string/_0_0"
+        android:text="0.0"
         android:textColor="@color/darkBlue"
         android:textSize="18sp"
         android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tv_stats_card_level"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:fontFamily="@font/comfortaa"
+        android:text="Medium"
+        android:textColor="#444444"
+        android:textSize="14sp" />
 
 </LinearLayout>
