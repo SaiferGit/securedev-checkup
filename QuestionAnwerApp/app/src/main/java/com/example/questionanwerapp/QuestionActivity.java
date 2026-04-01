@@ -386,7 +386,7 @@ public class QuestionActivity extends AppCompatActivity {
 
         int totalScore = designScore + implementationScore + testingScore + apiScore;
 
-        Intent intent = new Intent(QuestionActivity.this, MainActivity.class);
+        Intent intent = new Intent(QuestionActivity.this, ResultActivity.class);
         intent.putExtra("designScore", designScore);
         intent.putExtra("implementationScore", implementationScore);
         intent.putExtra("testingScore", testingScore);

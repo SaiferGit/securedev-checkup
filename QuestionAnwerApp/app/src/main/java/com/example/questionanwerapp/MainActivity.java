@@ -65,7 +65,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void openStatsScreen() {
-//        startActivity(new Intent(MainActivity.this, StatsActivity.class));
+        startActivity(new Intent(MainActivity.this, StatsActivity.class));
     }
 
     private void showLoading(boolean show) {
