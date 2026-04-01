@@ -1,4 +1,4 @@
-package com.example.questionanwerapp;
+package com.munshi.securedevcheckup;
 
 import android.content.ContentValues;
 import android.content.Context;

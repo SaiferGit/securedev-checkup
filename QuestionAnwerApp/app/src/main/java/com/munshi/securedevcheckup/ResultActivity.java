@@ -1,8 +1,10 @@
-package com.example.questionanwerapp;
+package com.munshi.securedevcheckup;
 
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 import android.view.animation.AccelerateDecelerateInterpolator;
 import android.widget.Button;
@@ -38,6 +40,9 @@ public class ResultActivity extends AppCompatActivity {
     private SurveyDbHelper dbHelper;
     private boolean resultSaved = false;
 
+    private View loadingOverlay;
+    private TextView loadingTextView;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -55,6 +60,9 @@ public class ResultActivity extends AppCompatActivity {
     }
 
     private void initViews() {
+        loadingOverlay = findViewById(R.id.loading_overlay);
+        loadingTextView = findViewById(R.id.loading_text);
+
         toolbar = findViewById(R.id.result_toolbar);
         waveHeader = findViewById(R.id.result_waveHeader);
 
@@ -68,6 +76,24 @@ public class ResultActivity extends AppCompatActivity {
         implementationCard = findViewById(R.id.card_implementation);
         testingCard = findViewById(R.id.card_testing);
         apiCard = findViewById(R.id.card_api);
+    }
+
+    private void showLoadingOverlay(String message) {
+        if (loadingOverlay != null) {
+            loadingOverlay.setVisibility(View.VISIBLE);
+            loadingOverlay.setAlpha(0f);
+            loadingOverlay.animate().alpha(1f).setDuration(180).start();
+        }
+
+        if (loadingTextView != null) {
+            loadingTextView.setText(message);
+        }
+    }
+
+    private void hideLoadingOverlay() {
+        if (loadingOverlay != null) {
+            loadingOverlay.setVisibility(View.GONE);
+        }
     }
 
     private void setupHeader() {
@@ -348,8 +374,12 @@ public class ResultActivity extends AppCompatActivity {
             finish();
         });
 
-        statsButton.setOnClickListener(v ->
-                startActivity(new Intent(ResultActivity.this, StatsActivity.class))
-        );
+        statsButton.setOnClickListener(v -> {
+            showLoadingOverlay("Loading statistics...");
+
+            new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                startActivity(new Intent(ResultActivity.this, StatsActivity.class));
+            }, 700);
+        });
     }
 }

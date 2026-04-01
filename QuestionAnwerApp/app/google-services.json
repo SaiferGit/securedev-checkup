@@ -10,7 +10,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:239608947245:android:ec25ce689875662a1f0ea4",
         "android_client_info": {
-          "package_name": "com.example.questionanwerapp"
+          "package_name": "com.munshi.securedevcheckup"
         }
       },
       "oauth_client": [
@@ -18,7 +18,7 @@
           "client_id": "239608947245-ichkr5ona05d3k961375scsnb35c9ec3.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.example.questionanwerapp",
+            "package_name": "com.munshi.securedevcheckup",
             "certificate_hash": "b7858a80430922f46a866e732eb290bde3012397"
           }
         },

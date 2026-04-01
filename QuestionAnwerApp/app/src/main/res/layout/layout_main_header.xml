@@ -19,16 +19,54 @@
         app:mwhWaves="MultiWave" />
 
     <!-- Loading animation -->
-    <ImageView
-        android:id="@+id/main_progressBar"
-        android:layout_width="110dp"
-        android:layout_height="110dp"
-        android:src="@drawable/loading"
+    <!-- Modern loading overlay -->
+    <FrameLayout
+        android:id="@+id/main_loading_overlay"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#66000000"
+        android:clickable="true"
+        android:focusable="true"
         android:visibility="gone"
         app:layout_constraintTop_toTopOf="@id/waveHeader"
         app:layout_constraintBottom_toBottomOf="@id/waveHeader"
         app:layout_constraintStart_toStartOf="@id/waveHeader"
-        app:layout_constraintEnd_toEndOf="@id/waveHeader" />
+        app:layout_constraintEnd_toEndOf="@id/waveHeader">
+
+        <LinearLayout
+            android:layout_width="220dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_loading_card"
+            android:elevation="8dp"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/main_progress_indicator"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:indeterminate="true"
+                app:indicatorColor="@android:color/white"
+                app:trackColor="#66FFFFFF"
+                app:indicatorSize="48dp"
+                app:trackThickness="4dp" />
+
+            <TextView
+                android:id="@+id/tv_loading_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:fontFamily="@font/comfortaa"
+                android:text="Preparing your checkup..."
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+    </FrameLayout>
 
     <!-- Main title -->
     <TextView

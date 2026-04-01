@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.example.questionanwerapp">
+    package="securedevcheckup">
 
     <application
         android:allowBackup="true"
@@ -10,17 +10,17 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
         <activity
-            android:name=".SplashActivity"
+            android:name="com.munshi.securedevcheckup.SplashActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".StatsActivity" />
-        <activity android:name=".ResultActivity" />
-        <activity android:name=".QuestionActivity"/>
-        <activity android:name=".MainActivity" />
+        <activity android:name="com.munshi.securedevcheckup.StatsActivity" />
+        <activity android:name="com.munshi.securedevcheckup.ResultActivity" />
+        <activity android:name="com.munshi.securedevcheckup.QuestionActivity"/>
+        <activity android:name="com.munshi.securedevcheckup.MainActivity" />
 
         <meta-data
             android:name="preloaded_fonts"

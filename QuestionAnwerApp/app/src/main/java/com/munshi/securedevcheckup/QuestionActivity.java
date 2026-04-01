@@ -1,4 +1,4 @@
-package com.example.questionanwerapp;
+package com.munshi.securedevcheckup;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -9,10 +9,13 @@ import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.TextView;
+import android.os.Handler;
+import android.os.Looper;
 
 import com.scwang.wave.MultiWaveHeader;
 import android.view.animation.AccelerateDecelerateInterpolator;
@@ -43,6 +46,9 @@ public class QuestionActivity extends AppCompatActivity {
 
     private final Random random = new Random();
 
+    private View loadingOverlay;
+    private TextView loadingTextView;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -59,6 +65,9 @@ public class QuestionActivity extends AppCompatActivity {
     }
 
     private void initViews() {
+        loadingOverlay = findViewById(R.id.loading_overlay);
+        loadingTextView = findViewById(R.id.loading_text);
+
         answer1 = findViewById(R.id.answer_button1);
         answer2 = findViewById(R.id.answer_button2);
         answer3 = findViewById(R.id.answer_button3);
@@ -81,6 +90,24 @@ public class QuestionActivity extends AppCompatActivity {
 
         nextButton.setEnabled(false);
         nextButton.setAlpha(0.5f);
+    }
+
+    private void showLoadingOverlay(String message) {
+        if (loadingOverlay != null) {
+            loadingOverlay.setVisibility(View.VISIBLE);
+            loadingOverlay.setAlpha(0f);
+            loadingOverlay.animate().alpha(1f).setDuration(180).start();
+        }
+
+        if (loadingTextView != null) {
+            loadingTextView.setText(message);
+        }
+    }
+
+    private void hideLoadingOverlay() {
+        if (loadingOverlay != null) {
+            loadingOverlay.setVisibility(View.GONE);
+        }
     }
 
     private void setupHeader() {
@@ -394,18 +421,21 @@ public class QuestionActivity extends AppCompatActivity {
         int implementationScore = calculateSectionScore(QuestionModel.SectionType.IMPLEMENTATION);
         int testingScore = calculateSectionScore(QuestionModel.SectionType.TESTING_REVIEW);
         int apiScore = calculateSectionScore(QuestionModel.SectionType.API_USAGE);
-
         int totalScore = designScore + implementationScore + testingScore + apiScore;
 
-        Intent intent = new Intent(QuestionActivity.this, ResultActivity.class);
-        intent.putExtra("designScore", designScore);
-        intent.putExtra("implementationScore", implementationScore);
-        intent.putExtra("testingScore", testingScore);
-        intent.putExtra("apiScore", apiScore);
-        intent.putExtra("totalScore", totalScore);
+        showLoadingOverlay("Preparing your report...");
 
-        startActivity(intent);
-        finish();
+        new Handler(Looper.getMainLooper()).postDelayed(() -> {
+            Intent intent = new Intent(QuestionActivity.this, ResultActivity.class);
+            intent.putExtra("designScore", designScore);
+            intent.putExtra("implementationScore", implementationScore);
+            intent.putExtra("testingScore", testingScore);
+            intent.putExtra("apiScore", apiScore);
+            intent.putExtra("totalScore", totalScore);
+
+            startActivity(intent);
+            finish();
+        }, 700);
     }
 
     private int calculateSectionScore(QuestionModel.SectionType sectionType) {

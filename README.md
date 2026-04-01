@@ -1,41 +1,114 @@
-# Question-Answering-APP
-This is a question answering app build with Android, Java and Firebase. The app can be used in collecting data from peoples.
+# 🔐 Security Checkup
 
-## Features Implemented
-- Firebase Anonymous Login, so no identification will be stored(the people who are giving data)
-- A beautiful UI
-- Animatated questions popup
-- Logging out each time after submitting all the answers.
-- Can see how many data is collected(Statistics in real time)
-- three types of questions layout:
-  - MCQ (3/4 options)
-  - Short Written Answer
-  - Short written Answer under different period.
-  
-  
-  # Some Snapshots:
+This is a simple Android app we built to help developers reflect on their security practices while writing software.
 
-<p  align="center"  >
-<p> <b> Welcome Screen </b> </p>
-<img  src="https://github.com/SaiferGit/Question-Answering-APP/blob/master/Images/First.jpg"  height = "400"/>
-</p>
+Instead of reading long guidelines or documents, the idea is to answer a short set of questions and quickly understand where you stand in terms of security awareness.
 
-<p  align="center"  >
-<p> <b> Firebase Anonymous Login </b> </p>
-<img  src="https://github.com/SaiferGit/Question-Answering-APP/blob/master/Images/second.jpg"  height = "400"/>
-</p>
+---
 
-<p  align="center"  >
-<p> <b> Question Layout </b> </p>
-<img  src="https://github.com/SaiferGit/Question-Answering-APP/blob/master/Images/first_q_layout.jpg"  height = "400"/> <img  src="https://github.com/SaiferGit/Question-Answering-APP/blob/master/Images/2nd_q_layout.jpg"  height = "400"/> <img  src="https://github.com/SaiferGit/Question-Answering-APP/blob/master/Images/3rd_q_layout.jpg"  height = "400"/>
-</p>
+## 💡 Why we built this
 
-<p  align="center"  >
-<p> <b> Thanking and Sign out </b> </p>
-<img  src="https://github.com/SaiferGit/Question-Answering-APP/blob/master/Images/thanking_after_contribution.jpg"  height = "400"/>
-</p>
+In many cases, developers don’t intentionally ignore security; it just doesn’t come up often enough during daily work.
+
+We wanted to explore a different approach:
+- What if security could be treated like a quick self-check?
+- What if developers could get immediate feedback on their habits?
+
+This app is our attempt to make security more approachable and less overwhelming.
+
+---
+
+## 📱 What the app does
+
+The app walks the user through a short questionnaire. The questions are based on common development stages:
+
+- Design
+- Implementation
+- Testing and Code Review
+- API Usage
+
+Each question uses a simple scale (Never → Always), so it’s easy to answer without overthinking.
+
+---
+
+## 📊 After answering
+
+Once the user completes the questions, the app:
+
+- Calculates a score for each section
+- Shows an overall security level (Low, Medium, High)
+- Displays section-wise feedback
+- Lets users tap cards to see recommendations
+
+We also store results locally so we can show simple statistics like:
+- Total number of submissions
+- Average scores across users
+
+---
+
+## 🎨 Design approach
+
+We tried to keep the UI:
+- Clean and lightweight
+- Visually engaging (wave header + blob buttons)
+- Easy to use on different screen sizes
+
+Some small touches we focused on:
+- Smooth transitions between questions
+- Clear selection feedback
+- Minimal cognitive load for users
+
+---
+
+## ⚙️ How to run the app
+
+### Option 1: Android Studio
+
+1. Clone the repo:
+   ```bash
+   git clone https://github.com/your-username/security-checkup.git```
+2.	Open in Android Studio
+3.	Let Gradle sync
+4.	Run on emulator or real device
+
+---
+
+### Option 2: Install APK
+
+1. Download the APK from the project repository (check the `apk/` folder or Releases section)
+
+2. Transfer the APK to your Android device if needed
+
+3. Enable **Install from Unknown Sources** in your device settings
+
+4. Tap the APK file and install it
+
+5. Open the app and start the checkup
 
 
-## Authors
-- <b>[Munshi Saif](https://github.com/SaiferGit)</b>
-- <b>[Tajkia Altaaf](https://github.com/Tajkia05)</b>
+---
+
+## 🧱 Tech used
+
+- Java (Android)
+- XML layouts
+- SQLite (for storing results locally)
+- Material components
+- MultiWaveHeader (for UI animation)
+
+
+---
+
+## 📄 About the project
+
+This app was built as part of a course on usable security.  
+The goal was to design something that makes security more understandable and practical for developers.
+
+
+---
+
+## 👥 Authors
+
+- Munshi Saifuzzaman
+
+---

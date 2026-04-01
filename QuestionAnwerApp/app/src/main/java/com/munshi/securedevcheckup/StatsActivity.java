@@ -1,4 +1,4 @@
-package com.example.questionanwerapp;
+package com.munshi.securedevcheckup;
 
 import android.content.Intent;
 import android.graphics.Color;
@@ -120,17 +120,13 @@ public class StatsActivity extends AppCompatActivity {
     private void applySummaryStyling(int totalSubmissions) {
         View summaryCard = findViewById(R.id.tv_stats_heading);
 
-        int accentColor;
         int softColor;
 
         if (totalSubmissions == 0) {
-            accentColor = Color.parseColor("#666666");
             softColor = Color.parseColor("#F1F1F1");
         } else if (totalSubmissions < 3) {
-            accentColor = Color.parseColor("#D98C1F");
             softColor = Color.parseColor("#FFF4E3");
         } else {
-            accentColor = Color.parseColor("#2E9E5B");
             softColor = Color.parseColor("#E7F6EC");
         }
 

@@ -1,11 +1,9 @@
-package com.example.questionanwerapp;
+package com.munshi.securedevcheckup;
 
 import android.content.Intent;
-import android.graphics.drawable.AnimationDrawable;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
-import android.widget.ImageView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -16,8 +14,7 @@ public class MainActivity extends AppCompatActivity {
     private MultiWaveHeader waveHeader;
     private Button startButton;
     private Button statsButton;
-    private ImageView loadingImage;
-    private AnimationDrawable loadingAnimation;
+    private View loadingOverlay;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,14 +30,10 @@ public class MainActivity extends AppCompatActivity {
         waveHeader = findViewById(R.id.waveHeader);
         startButton = findViewById(R.id.btn_main_start);
         statsButton = findViewById(R.id.btn_main_stat);
-        loadingImage = findViewById(R.id.main_progressBar);
+        loadingOverlay = findViewById(R.id.main_loading_overlay);
 
-        if (loadingImage != null) {
-            loadingImage.setVisibility(View.GONE);
-
-            if (loadingImage.getDrawable() instanceof AnimationDrawable) {
-                loadingAnimation = (AnimationDrawable) loadingImage.getDrawable();
-            }
+        if (loadingOverlay != null) {
+            loadingOverlay.setVisibility(View.GONE);
         }
     }
 
@@ -69,16 +62,13 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void showLoading(boolean show) {
-        if (loadingImage == null) return;
+        if (loadingOverlay == null) return;
 
-        loadingImage.setVisibility(show ? View.VISIBLE : View.GONE);
+        loadingOverlay.setVisibility(show ? View.VISIBLE : View.GONE);
 
-        if (loadingAnimation != null) {
-            if (show) {
-                loadingAnimation.start();
-            } else {
-                loadingAnimation.stop();
-            }
+        if (show) {
+            loadingOverlay.setAlpha(0f);
+            loadingOverlay.animate().alpha(1f).setDuration(180).start();
         }
     }
 

@@ -192,4 +192,8 @@
 
     </LinearLayout>
 
+    <include
+        android:id="@+id/include_loading_overlay"
+        layout="@layout/layout_loading_overlay" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>
