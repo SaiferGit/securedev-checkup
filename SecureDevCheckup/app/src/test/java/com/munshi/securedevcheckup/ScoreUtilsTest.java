@@ -1,4 +1,4 @@
-package com.munshi.securitycheckup;
+package com.munshi.securedevcheckup;
 
 import org.junit.Test;
 
