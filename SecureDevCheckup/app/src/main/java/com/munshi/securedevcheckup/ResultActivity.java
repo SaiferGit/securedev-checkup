@@ -99,6 +99,10 @@ public class ResultActivity extends AppCompatActivity {
     private void setupHeader() {
         if (toolbar != null) {
             setSupportActionBar(toolbar);
+
+            if (getSupportActionBar() != null) {
+                getSupportActionBar().setDisplayShowTitleEnabled(false);
+            }
         }
 
         if (waveHeader != null) {
