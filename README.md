@@ -117,16 +117,16 @@ The goal was to design something that makes security more understandable and pra
 ## App Snapshots
 <table>
   <tr>
-    <td><img src="https://github.com/SaiferGit/securedev-checkup/blob/master/Images/splash_screen.jpeg" width="250">Splash Screen</td>
-    <td><img src="https://github.com/SaiferGit/securedev-checkup/blob/master/Images/welcome.jpeg" width="250">Welcome Screen</td>
-    <td><img src="https://github.com/SaiferGit/securedev-checkup/blob/master/Images/stat.jpeg" width="250">Statistics (stored locally)</td>
+    <td style="text-align: center; font-weight: bold;"><img src="https://github.com/SaiferGit/securedev-checkup/blob/master/Images/splash_screen.jpeg" width="250">Splash Screen</td>
+    <td style="text-align: center; font-weight: bold;"><img src="https://github.com/SaiferGit/securedev-checkup/blob/master/Images/welcome.jpeg" width="250">Welcome Screen</td>
+    <td style="text-align: center; font-weight: bold;"><img src="https://github.com/SaiferGit/securedev-checkup/blob/master/Images/stat.jpeg" width="250">Statistics (stored locally)</td>
   </tr>
   <tr>
-    <td><img src="https://github.com/SaiferGit/securedev-checkup/blob/master/Images/question_screen.jpeg" width="250">Question (w/o selected)</td>
-    <td><img src="https://github.com/SaiferGit/securedev-checkup/blob/master/Images/question_while_selected.jpeg" width="250">Question (w/ selected)</td>
-    <td><img src="https://github.com/SaiferGit/securedev-checkup/blob/master/Images/final_report.jpeg" width="250">Security Report</td>
+    <td style="text-align: center; font-weight: bold;"><img src="https://github.com/SaiferGit/securedev-checkup/blob/master/Images/question_screen.jpeg" width="250">Question (w/o selected)</td>
+    <td style="text-align: center; font-weight: bold;"><img src="https://github.com/SaiferGit/securedev-checkup/blob/master/Images/question_while_selected.jpeg" width="250">Question (w/ selected)</td>
+    <td style="text-align: center; font-weight: bold;"><img src="https://github.com/SaiferGit/securedev-checkup/blob/master/Images/final_report.jpeg" width="250">Security Report</td>
   </tr>
   <tr>
-    <td><img src="https://github.com/SaiferGit/securedev-checkup/blob/master/Images/final_report_flip.jpeg" width="250">Additional Details</td>
+    <td style="text-align: center; font-weight: bold;"><img src="https://github.com/SaiferGit/securedev-checkup/blob/master/Images/final_report_flip.jpeg" width="250">Additional Details</td>
   </tr>
 </table>
