@@ -66,10 +66,11 @@ Some small touches we focused on:
 
 1. Clone the repo:
    ```bash
-   git clone https://github.com/your-username/security-checkup.git```
-2.	Open in Android Studio
+   git clone https://github.com/your-username/security-checkup.git
+   ```
+2.	Open ```SecureDevCheckup``` folder in Android Studio
 3.	Let Gradle sync
-4.	Run on emulator or real device
+4.	Run it on emulator or real device
 
 ---
 
@@ -101,14 +102,27 @@ Some small touches we focused on:
 
 ## 📄 About the project
 
-This app was built as part of a course on usable security.  
+This app was built as part of a course on usable privacy & security.  
 The goal was to design something that makes security more understandable and practical for developers.
 
 
 ---
 
-## 👥 Authors
+## 👥 Author
 
 - Munshi Saifuzzaman
 
 ---
+
+## App Snapshots
+<table>
+  <tr>
+    <td><img src="https://github.com/SaiferGit/securedev-checkup/blob/master/Images/splash_screen.jpeg" width="250">Splash Screen</td>
+    <td><img src="https://github.com/SaiferGit/securedev-checkup/blob/master/Images/welcome.jpeg" width="250">Welcome Screen</td>
+    <td><img src="https://github.com/SaiferGit/securedev-checkup/blob/master/Images/stat.jpeg" width="250">Statistics (stored locally)</td>
+    <td><img src="https://github.com/SaiferGit/securedev-checkup/blob/master/Images/question_screen.jpeg" width="250">Question (w/o selected)</td>
+    <td><img src="https://github.com/SaiferGit/securedev-checkup/blob/master/Images/question_while_selected.jpeg" width="250">Question (w/ selected)</td>
+    <td><img src="https://github.com/SaiferGit/securedev-checkup/blob/master/Images/final_report.jpeg" width="250">Security Report</td>
+    <td><img src="https://github.com/SaiferGit/securedev-checkup/blob/master/Images/final_report_flip.jpeg" width="250">Additional Details</td>
+  </tr>
+</table>
